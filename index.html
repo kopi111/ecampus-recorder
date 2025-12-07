@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCampus Content Recorder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            opacity: 0.7;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card h2 {
+            color: #00d9ff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 .badge {
+            background: #00ff88;
+            color: #000;
+            font-size: 0.5em;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        .method {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .method h3 {
+            color: #00ff88;
+            margin-bottom: 15px;
+        }
+        ol, ul {
+            padding-left: 25px;
+            line-height: 1.8;
+        }
+        code {
+            background: rgba(0, 217, 255, 0.2);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        .bookmarklet-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #00d9ff, #00ff88);
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: move;
+            margin: 20px 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .bookmarklet-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+        .drag-hint {
+            font-size: 0.9em;
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+        .terminal {
+            background: #0d1117;
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        .terminal .prompt {
+            color: #00ff88;
+        }
+        .terminal .command {
+            color: #fff;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .feature {
+            background: rgba(0, 217, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .feature .icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .warning {
+            background: rgba(255, 193, 7, 0.2);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 eCampus Content Recorder</h1>
+        <p class="subtitle">Record and extract SCORM course content as you navigate</p>
+
+        <!-- Method 1: Bookmarklet -->
+        <div class="card">
+            <h2>Method 1: Browser Bookmarklet <span class="badge">EASIEST</span></h2>
+
+            <div class="method">
+                <h3>📌 Setup (One-time)</h3>
+                <ol>
+                    <li>Drag this button to your bookmarks bar:</li>
+                </ol>
+
+                <a class="bookmarklet-btn" href="javascript:(function(){var e=document.createElement('div');e.id='ecampus-extractor';e.innerHTML='<div style=&quot;position:fixed;top:10px;right:10px;z-index:99999;background:%23333;color:%23fff;padding:20px;border-radius:10px;font-family:Arial;max-width:400px;max-height:80vh;overflow:auto;box-shadow:0 4px 20px rgba(0,0,0,0.3)&quot;><h3 style=&quot;margin:0 0 10px&quot;>📚 Content Extractor</h3><button id=&quot;ext-capture&quot; style=&quot;background:%234CAF50;color:%23fff;border:none;padding:10px 20px;margin:5px;cursor:pointer;border-radius:5px&quot;>📸 Capture</button><button id=&quot;ext-auto&quot; style=&quot;background:%232196F3;color:%23fff;border:none;padding:10px 20px;margin:5px;cursor:pointer;border-radius:5px&quot;>🔄 Auto</button><button id=&quot;ext-download&quot; style=&quot;background:%23FF9800;color:%23fff;border:none;padding:10px 20px;margin:5px;cursor:pointer;border-radius:5px&quot;>💾 Download</button><button id=&quot;ext-close&quot; style=&quot;background:%23f44336;color:%23fff;border:none;padding:10px 20px;margin:5px;cursor:pointer;border-radius:5px&quot;>✖</button><div id=&quot;ext-status&quot; style=&quot;margin-top:10px;padding:10px;background:%23222;border-radius:5px&quot;><small>Ready</small></div></div>';document.body.appendChild(e);var content=[];var autoInterval=null;function capture(){var c={time:new Date().toISOString(),url:location.href,title:document.title,text:document.body.innerText.substring(0,20000)};var iframes=document.querySelectorAll('iframe');iframes.forEach(function(f,i){try{c['iframe_'+i]=f.contentDocument.body.innerText.substring(0,5000)}catch(e){}});content.push(c);document.getElementById('ext-status').innerHTML='<small>✅ Captured '+content.length+' pages</small>'}document.getElementById('ext-capture').onclick=capture;document.getElementById('ext-auto').onclick=function(){if(autoInterval){clearInterval(autoInterval);autoInterval=null;this.textContent='🔄 Auto';this.style.background='%232196F3'}else{autoInterval=setInterval(capture,3000);this.textContent='⏹ Stop';this.style.background='%23f44336'}};document.getElementById('ext-download').onclick=function(){var blob=new Blob([JSON.stringify(content,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ecampus_'+Date.now()+'.json';a.click();var txt='';content.forEach(function(p,i){txt+='=== PAGE '+(i+1)+' ===\n'+p.title+'\n'+p.url+'\n\n'+p.text+'\n\n'});var b=new Blob([txt],{type:'text/plain'});var t=document.createElement('a');t.href=URL.createObjectURL(b);t.download='ecampus_'+Date.now()+'.txt';t.click()};document.getElementById('ext-close').onclick=function(){if(autoInterval)clearInterval(autoInterval);e.remove()}})();">
+                    📚 Extract Content
+                </a>
+
+                <p class="drag-hint">👆 Drag this button to your bookmarks bar (or right-click → "Bookmark This Link")</p>
+            </div>
+
+            <div class="method">
+                <h3>🎯 Usage</h3>
+                <ol>
+                    <li>Go to <a href="https://ecampus.npcj.edu.jm" target="_blank" style="color:#00d9ff">ecampus.npcj.edu.jm</a> and log in</li>
+                    <li>Navigate to your SCORM course</li>
+                    <li>Click the "Extract Content" bookmark</li>
+                    <li>A panel will appear in the top-right corner</li>
+                    <li>Click <strong>📸 Capture</strong> on each slide, or <strong>🔄 Auto</strong> for automatic recording</li>
+                    <li>When done, click <strong>💾 Download</strong> to save all content</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Method 2: Python Script -->
+        <div class="card">
+            <h2>Method 2: Automated Python Script</h2>
+
+            <div class="method">
+                <h3>🐍 Run the Recorder</h3>
+                <div class="terminal">
+                    <p><span class="prompt">$</span> <span class="command">cd ~/ecampus_recorder</span></p>
+                    <p><span class="prompt">$</span> <span class="command">python3 recorder.py</span></p>
+                </div>
+                <p style="margin-top: 15px; opacity: 0.8;">
+                    This will open Firefox, log you in automatically, and record content as you navigate.
+                </p>
+            </div>
+
+            <div class="warning">
+                ⚠️ Requires: <code>pip3 install selenium</code> and Firefox with geckodriver
+            </div>
+        </div>
+
+        <!-- Method 3: Simple Screen Capture -->
+        <div class="card">
+            <h2>Method 3: Simple Screenshot Recorder</h2>
+
+            <div class="method">
+                <h3>📸 Capture Screenshots</h3>
+                <div class="terminal">
+                    <p><span class="prompt">$</span> <span class="command">cd ~/ecampus_recorder</span></p>
+                    <p><span class="prompt">$</span> <span class="command">./simple_recorder.sh 5</span> <span style="opacity:0.5"># every 5 seconds</span></p>
+                </div>
+                <p style="margin-top: 15px; opacity: 0.8;">
+                    Takes screenshots automatically while you browse. Great for later review or OCR.
+                </p>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="card">
+            <h2>✨ Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="icon">📄</div>
+                    <h4>Text Extraction</h4>
+                    <p>Captures all visible text content from pages</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">🖼️</div>
+                    <h4>Screenshots</h4>
+                    <p>Saves visual snapshots of each slide</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">🔄</div>
+                    <h4>Auto Recording</h4>
+                    <p>Automatically captures at set intervals</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">📦</div>
+                    <h4>Export Options</h4>
+                    <p>Download as JSON or plain text</p>
+                </div>
+            </div>
+        </div>
+
+        <p style="text-align: center; opacity: 0.5; margin-top: 40px;">
+            Made for NPCJ eCampus • JCF Driving Course
+        </p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+# Screenshots and extracted content (user data)
+extracted_content/
+screenshots/
+logs/
+
+# Session files
+*.session
+cookies.txt
+
+# Temporary files
+*.tmp
+*.temp
+inject.html
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keep directory structure
+!extracted_content/.gitkeep
+!screenshots/.gitkeep
+!logs/.gitkeep
